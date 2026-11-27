@@ -1,0 +1,11 @@
+{
+  "formatVersion": "1",
+  "header": {
+    "description": "SAP-Objektknotentyp ZD401_08_VEHICLE",
+    "originalLanguage": "de",
+    "abapLanguageVersion": "cloudDevelopment"
+  },
+  "name": "ZD401_08_VEHICLE",
+  "sapObjectType": "ZD401_08_VEHICLE",
+  "rootNode": true
+}

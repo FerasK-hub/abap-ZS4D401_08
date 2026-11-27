@@ -1,0 +1,6 @@
+@EndUserText.label: 'ZC_D401_08_VEHICLE'
+@MappingRole: true
+define role ZC_D401_08_VEHICLE {
+  grant select on ZC_D401_08_VEHICLE
+  where INHERITING CONDITIONS FROM ENTITY ZR_D401_08_VEHICLE REPLACING { ROOT WITH _BaseEntity };
+}

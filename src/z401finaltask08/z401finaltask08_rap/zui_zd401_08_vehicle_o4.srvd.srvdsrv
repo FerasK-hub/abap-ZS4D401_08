@@ -1,0 +1,11 @@
+@EndUserText: {
+  label: 'Service-Definition für ZC_D401_08_VEHICLE'
+}
+@ObjectModel: {
+  leadingEntity: {
+    name: 'ZC_D401_08_VEHICLE'
+  }
+}
+define service ZUI_ZD401_08_VEHICLE_O4 provider contracts odata_v4_ui {
+  expose ZC_D401_08_VEHICLE;
+}

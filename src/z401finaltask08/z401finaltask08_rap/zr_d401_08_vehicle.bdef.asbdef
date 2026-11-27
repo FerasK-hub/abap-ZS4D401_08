@@ -1,0 +1,62 @@
+managed implementation in class ZBP_R_D401_08_VEHICLE unique;
+strict ( 2 );
+with draft;
+extensible;
+define behavior for ZR_D401_08_VEHICLE alias ZrD40108Vehicle
+persistent table zd401_08_vehicle
+extensible
+draft table zd401_08_vhcle_d
+etag master LocalLastChangedAt
+lock master total etag LastChangedAt
+authorization master ( global )
+{
+  field ( readonly )
+  VehicleUUID,
+  CreatedBy,
+  CreatedAt,
+  LastChangedBy,
+  LastChangedAt,
+  LocalLastChangedAt;
+
+  field ( numbering : managed )
+  VehicleUUID;
+
+
+  create;
+  update;
+  delete;
+
+  validation checkCargo on save
+  {
+    create;
+    update;
+  }
+
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Edit;
+  draft action Resume;
+  draft determine action Prepare
+  {
+    validation checkCargo;
+  }
+
+  mapping for zd401_08_vehicle corresponding extensible
+    {
+      VehicleUUID        = VEHICLE_UUID;
+      VehicleType        = VEHICLE_TYPE;
+      Make               = MAKE;
+      Model              = MODEL;
+      Color              = COLOR;
+      Price              = PRICE;
+      CurrencyCode       = CURRENCY_CODE;
+      Cargo              = CARGO;
+      Seats              = SEATS;
+      CreatedBy          = CREATED_BY;
+      CreatedAt          = CREATED_AT;
+      LastChangedBy      = LAST_CHANGED_BY;
+      LastChangedAt      = LAST_CHANGED_AT;
+      LocalLastChangedAt = LOCAL_LAST_CHANGED_AT;
+    }
+
+}
